@@ -1,0 +1,26 @@
+name = "desk-api"
+main = "src/worker.js"
+compatibility_date = "2026-12-12"
+workers_dev = false
+preview_urls = false
+
+# Serve the API under your desk domain. Replace both values.
+routes = [
+  { pattern = "desk.example.com/api/*", zone_name = "example.com" }
+]
+
+# Not secrets: who may call the API is enforced by verifying the Cloudflare Access token.
+[vars]
+ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
+ACCESS_AUD = "your-access-application-aud-tag"
+ALLOWED_EMAIL = "you@example.com"
+# Optional: the client id of an Access service token for scheduled runs. Leave empty to allow only your email.
+RUNS_CLIENT_ID = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "desk-db"
+database_id = "replace-with-the-id-from-wrangler-d1-create"
+
+[observability]
+enabled = true

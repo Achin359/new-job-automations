@@ -1,0 +1,13 @@
+# The page: a Worker that serves only static assets from page/.
+name = "desk"
+compatibility_date = "2026-12-12"
+workers_dev = false
+preview_urls = false
+
+# Replace with your desk domain. Put it behind Cloudflare Access before you add any data.
+routes = [
+  { pattern = "desk.example.com", custom_domain = true }
+]
+
+[assets]
+directory = "./page"

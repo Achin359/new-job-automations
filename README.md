@@ -19,6 +19,7 @@
 - [Quick start: install and set up in 5 minutes](#quick-start-install-and-set-up-in-5-minutes)
 - [What a run looks like](#what-a-run-looks-like)
 - [The job application tracker](#the-job-application-tracker)
+- [Desk: decide in minutes a day](#desk-decide-in-minutes-a-day)
 - [Safety: what it will never do](#safety-what-it-will-never-do)
 - [Requirements](#requirements)
 - [Configuration: your outreach profile](#configuration-your-outreach-profile)
@@ -103,6 +104,14 @@ One row per person, per role. The tracker is the single source of truth, so a ru
 ![Job application tracker spreadsheet kept by the Claude skill, with company, role, person, status, next follow-up and notes for each contact](assets/tracker.png)
 
 Each row also keeps the job link, why the role fits, the LinkedIn URL, the email address used and how confident it is, the subject, the email body, the LinkedIn note and all three follow-ups. See [`skill/job-outreach-pipeline/references/tracker.md`](skill/job-outreach-pipeline/references/tracker.md) for the full column list and status vocabulary.
+
+## Desk: decide in minutes a day
+
+The tracker sheet is fine for a few roles. Once you have dozens of companies, replies and follow-ups in flight, use **Desk**, an optional dashboard you host in your own Cloudflare account. It puts each day's decisions in one queue: what Claude will do, what it needs from you, and one click (or one key) to approve, hold, skip or answer a reply. A board shows every company by stage, and a side panel opens the full conversation for any card.
+
+![Desk Today view: one decision at a time with one-click choices](assets/desk-today.png)
+
+Setup, keyboard shortcuts and the API Claude uses are in [desk/README.md](desk/README.md).
 
 ## Safety: what it will never do
 

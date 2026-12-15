@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Desk</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+<header class="apphead"><div class="brand"><h1>Desk</h1><span class="sub">Updated <span id="snap">...</span></span></div>
+<nav class="tabs" aria-label="Views"><a href="#today" data-v="today">Today <span class="cnt" id="tcnt"></span></a><a href="#board" data-v="board">Board</a><a href="#insights" data-v="insights">Insights</a><a href="#activity" data-v="activity">Activity</a></nav></header>
+<div id="banner"></div>
+<section id="v-today" class="view">
+<div class="tday">
+<div class="tmain">
+<div id="qhead" class="qhead"></div>
+<div id="qcard"></div>
+</div>
+<aside class="tside">
+<div class="panel" id="gobox"></div>
+<div class="panel" id="duebox"></div>
+<div class="panel" id="holdbox"></div>
+</aside>
+</div>
+</section>
+<section id="v-board" class="view" hidden>
+<div class="rowh"><h2>Board</h2><button type="button" class="pri" id="apall">Approve all that need no input</button></div>
+<p class="lead">One card per company, in the column for the furthest stage it has reached. Click a card to see everything about it and make your choices.</p>
+<div class="controls"><input id="bq" type="search" placeholder="Search company, person or role" aria-label="Search the board"><select id="bf" aria-label="Show"><option value="">All cards</option><option value="wait">Waiting on you</option><option value="act">With outreach</option><option value="rep">With replies</option></select><select id="region" aria-label="Region"></select><label class="tg"><input type="checkbox" id="bclosed"> Show closed</label></div>
+<div class="s6 sub" id="bcount"></div>
+<div class="board" id="board"></div>
+</section>
+<section id="v-insights" class="view" hidden>
+<div class="tiles" id="tiles"></div>
+<h2>Funnel</h2>
+<div class="s5 sub">Reached means an email that did not bounce, an accepted LinkedIn request or a reply. Each bar shows its count, its share of the first step, and the conversion from the step before.</div>
+<div class="grid2"><div class="card"><h3>People</h3><div id="fp"></div></div><div class="card"><h3>Companies</h3><div id="fc"></div><p class="note"><span id="fca"></span> of the tracked companies have an application submitted.</p></div></div>
+<h2>Turnaround times</h2>
+<div class="s5 sub">Median days for each handoff, with the average, the slowest case and the number of cases. Steps marked log are timed from the activity log.</div>
+<div class="grid2"><div class="card"><h3>Step by step</h3><div id="tat"></div></div><div class="card"><h3>Still waiting on a reply</h3><div id="age"></div><p class="note">People contacted with no reply, by days since the first email, or since the application when the first touch was on LinkedIn.</p></div></div>
+<h2>Charts</h2>
+<div class="grid2 cg">
+<div class="s4 card chart"><h3>Where outreach came from, how it went out and how it ended</h3><div id="flow"></div><p class="note">People contacted. Left: where the role came from (the platform you applied on). Middle: the channels used. Right: the furthest outcome so far.</p></div>
+<div class="card chart"><h3>Reply rate by who you reached and how</h3><div id="heat"></div><p class="note">Replies as a share of people contacted, with the number contacted below. Darker means a higher reply rate.</p></div>
+<div class="card chart"><h3>Funnel</h3><div id="funnel"></div><p class="note">People contacted down to calls booked, with the conversion from each step to the next.</p></div>
+<div class="s4 card chart"><h3>Timeline by company</h3><div class="lg"><span><i class="s1"></i>You sent</span><span><i class="s0"></i>They replied</span><span><i class="s2"></i>Applied or other step</span><span><i class="s3"></i>Bounced or blocked</span></div><div id="tline"></div><button type="button" id="tlmore">Show all companies</button><p class="note">Each dot is one touch from the activity log, most recently active companies first.</p></div>
+</div>
+</section>
+<section id="v-activity" class="view" hidden>
+<h2>Activity</h2><div class="log" id="log"></div><button id="more" type="button">Show more</button>
+<div class="upd"><a class="lnk" href="/api/export.csv">Download all data (CSV)</a></div>
+</section>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<div id="dr" class="dr" hidden>
+<div class="drbg" id="drbg"></div>
+<aside class="drp" id="drp" role="dialog" aria-modal="true" aria-labelledby="drt">
+<div class="drh">
+<div class="drbar"><div class="drnav"><button type="button" id="drpcol" title="Previous column (Left arrow)" aria-label="Previous column">«</button><button type="button" id="drprev" title="Previous card (Up arrow or K)" aria-label="Previous card">‹ Prev</button><button type="button" id="drnext" title="Next card (Down arrow or J)" aria-label="Next card">Next ›</button><button type="button" id="drncol" title="Next column (Right arrow)" aria-label="Next column">»</button></div><button type="button" id="drx" class="drx" title="Close (Esc)" aria-label="Close">×</button></div>
+<h2 id="drt" class="drt"></h2><div class="drm" id="drm"></div>
+<nav class="drn" id="drn" aria-label="Sections"></nav>
+</div>
+<div class="drb" id="drb"></div>
+<div class="drk">Up and down or J and K: previous and next card · Left and right: previous and next column · Esc: close</div>
+</aside>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "desk-api",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "bash ../test/api_test.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "type": "module",
+  "private": true
+}
